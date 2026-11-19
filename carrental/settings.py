@@ -63,6 +63,7 @@ INSTALLED_APPS = [
     "reservations.apps.ReservationsConfig",
     "rentals.apps.RentalsConfig",
     "inspections.apps.InspectionsConfig"
+    "payments.apps.PaymentsConfig",
 ]
 
 MIDDLEWARE = [
