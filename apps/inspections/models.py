@@ -47,3 +47,16 @@ class Inspection(models.Model):
         "Fotos",
         upload_to="inspections/"
     )
+
+    class Meta:
+        verbose_name = "Vistoria"
+        verbose_name_plural = "Vistorias"
+        ordering = ["-performed_at", "-id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["rental", "type"],
+                name="insp_rental_type_uq"
+            )
+        ]
+    def __str__(self):
+        return f"{self.get_type_display()} - Locação {self.rental_id}" 
