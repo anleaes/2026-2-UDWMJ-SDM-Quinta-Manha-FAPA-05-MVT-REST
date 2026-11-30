@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "cnhs.apps.CnhsConfig",
     "reservations.apps.ReservationsConfig",
     "rentals.apps.InspectionsConfig",
+    "inspections.apps.InspectionsConfig"
 ]
 
 MIDDLEWARE = [
