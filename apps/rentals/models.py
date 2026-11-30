@@ -28,7 +28,7 @@ class Rental(models.Model):
         Employee,
         verbose_name = "Aberto por",
         on_delete=models.PROTECT,
-        related_name="pending_inspections"
+        related_name="pending_rentals"
     )
 
     closed_by = models.ForeignKey(
