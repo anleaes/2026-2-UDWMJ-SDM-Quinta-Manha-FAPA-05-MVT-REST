@@ -59,4 +59,39 @@ class Inspection(models.Model):
             )
         ]
     def __str__(self):
-        return f"{self.get_type_display()} - Locação {self.rental_id}" 
+        return f"{self.get_type_display()} - Locação {self.rental_id}"
+
+    def clean(self):
+        super().clean()
+
+        if not self.rental_id or self.mileage is None or not self.performed_at:
+            return
+
+        if self.performed_at > timezone.now():
+            raise ValidationError({
+                "performed_at": "Informe o horário em que a vistoria foi realizada."
+            })
+
+        others = Inspection.objects.filter(
+            rental_id=self.rental_id
+        ).exclude(pk=self.pk)
+
+        if self.type == self.Type.RETURN:
+            pickup = others.filter(type=self.Type.PICKUP).first()
+
+            if pickup is None:
+                raise ValidationError("Registre a vistoria de retirada primeiro.")
+
+            if self.mileage < pickup.mileage or self.performed_at < pickup.performed_at:
+                raise ValidationError(
+                    "Confira a quilometragem e o horário em relação à retirada."
+                )
+
+        elif self.type == self.Type.PICKUP:
+            returned = others.filter(type=self.Type.RETURN).first()
+
+            if returned and (
+                self.mileage > returned.mileage
+                or self.performed_at > returned.performed_at
+            ):
+                raise ValidationError("A retirada não pode ultrapassar a devolução.")
