@@ -36,3 +36,14 @@ class Inspection(models.Model):
         "Realizada em",
         default=timezone.now
     )
+
+    mileafe = models.PositiveIntegerField("Quilometragem")
+    fuel_percentage = models.PositiveIntegerField(
+        "Combustível (%)",
+        validators=[MaxValueValidator(100)]
+    )
+    notes = models.TextField("Observações")
+    photo = models.ImageField(
+        "Fotos",
+        upload_to="inspections/"
+    )
