@@ -6,7 +6,7 @@ from reservations.models import Reservation
 
 class Rental(models.Model):
     pickup_date = models.DateField("Retirada")
-    return_date = models.DateField("Devolução")
+    return_date = models.DateField("Devolução", null=True, blank=True)
 
     gas_fee = models.DecimalField("Taxa de Combustível", null=True, blank=True, default=0.0)
 
