@@ -37,7 +37,7 @@ class Rental(models.Model):
         on_delete=models.PROTECT,
         null=True,
         blank=True,
-        related_name="finished_inspections",
+        related_name="finished_rentals",
     )
     reservation = models.OneToOneField(
         Reservation,
