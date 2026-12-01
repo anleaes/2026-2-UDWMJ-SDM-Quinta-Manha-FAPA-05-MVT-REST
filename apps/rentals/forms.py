@@ -17,3 +17,21 @@ class RentalForm(BaseForm):
             rental__isnull=True,
         )
         self.fields["opened_by"].queryset = Employee.objects.filter(isactive=True)
+
+class ContractForm(BaseForm):
+    class Meta:
+        model = Rental
+        fields = ["contract"]
+
+
+class ClosingForm(BaseForm):
+    class Meta:
+        model = Rental
+        fields = ["closed_by", "gas_fee", "damage_fee", "fees_justification"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["closed_by"].required = True
+        self.fields["closed_by"].queryset = Employee.objects.filter(
+            isactive=True
+        ).exclude(pk=self.instance.opened_by_id)
