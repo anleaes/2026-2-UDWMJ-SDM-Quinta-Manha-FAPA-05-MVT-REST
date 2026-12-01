@@ -31,11 +31,15 @@ class Rental(models.Model):
     )
     
 
-    status = models.CharField("Status", max_length=3, choices=[
-        ("CON", "Confirmada"),
-        ("CAN", "Cancelada"),
-        ("ATE", "Atendida") 
-        ])
+    class Status(models.TextChoices):
+        OPEN = "CON", "Aberta"
+        CLOSED = "ATE", "Encerrada"
+        CANCELLED = "CAN", "Cancelada"
+
+    status = models.CharField(
+        "Status", max_length=3, choices=Status.choices,
+        default=Status.OPEN, editable=False,
+    )
 
     contract = models.FileField("Contrato", upload_to="contracts/", null=True, blank=True)
 
