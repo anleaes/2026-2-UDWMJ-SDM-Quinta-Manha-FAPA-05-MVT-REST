@@ -28,6 +28,8 @@ urlpatterns = [
 
     path("locacoes/", include("rentals.urls", namespace = "rentals")),
 
+    path("vistorias/", include("inspections.urls", namespace="inspections")),
+
     path("contas/", include("accounts.urls", namespace = "accounts")),
 
     path("marcas/", include("brands.urls", namespace = "brands")),
