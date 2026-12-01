@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Vistoria - {{ block.super }}{% endblock %}
+
+{% block body %}
+<div class="section">
+    <h1>{% if form.instance.pk %}Corrigir vistoria{% else %}Vistoria de devolução{% endif %}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="button">Salvar</button>
+        <a href="{% url 'inspections:list_inspections' %}">Voltar</a>
+    </form>
+</div>
+{% endblock %}
