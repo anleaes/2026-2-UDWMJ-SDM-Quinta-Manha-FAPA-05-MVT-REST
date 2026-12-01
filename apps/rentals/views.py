@@ -1,7 +1,7 @@
 from django.shortcuts               import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.http                    import HttpRequest, HttpResponse
-from .forms                         import RentalForm
+from .forms                         import RentalForm, ContractForm
 from .models                        import Rental
 from django.db                      import transaction
 from django.utils                   import timezone
@@ -10,6 +10,7 @@ from inspections.forms              import InspectionForm
 from inspections.models             import Inspection
 from reservations.models            import Reservation
 from vehicles.models                import Vehicle
+from django.contrib                 import messages
 
 # Create your views here.
 @login_required
@@ -77,19 +78,25 @@ def list_rentals(request: HttpRequest) -> HttpResponse:
     return render(request, template_name, context)
 
 @login_required
+@transaction.atomic
 def edit_rental(request: HttpRequest, id: int) -> HttpResponse:
-    rental = get_object_or_404(Rental, id = id)
+    rows = Rental.objects.select_for_update() if request.method == "POST" else Rental.objects
+    rental = get_object_or_404(rows, id=id)
+
+    if rental.status != Rental.Status.OPEN:
+        messages.error(request, "A locação já foi encerrada.")
+        return redirect("rentals:list_rentals") 
     if request.method == "POST":
-        form = RentalForm(request.POST, request.FILES, instance = rental)
+        form = ContractForm(request.POST, request.FILES, instance=rental)
         if form.is_valid():
             form.save()
             return redirect("rentals:list_rentals")
 
+    else:
+        form = ContractForm(instance=rental)
+
     template_name = "rentals/add_rental.html"
-    form          = RentalForm(instance = rental)
-    context       = {
-        "form": form
-    }
+    context = {"form": form}
     return render(request, template_name, context)
 
 @login_required

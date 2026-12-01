@@ -76,12 +76,7 @@ def edit_inspection(request: HttpRequest, id: int) -> HttpResponse:
     template_name = "inspections/add_inspection.html"
     context = {"form": form}
     return render(request, template_name, context)
-    template_name = "inspections/add_inspection.html"
-    form          = InspectionForm(instance = inspection)
-    context       = {
-        "form": form
-    }
-    return render(request, template_name, context)
+    
 
 @login_required
 @require_POST
