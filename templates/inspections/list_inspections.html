@@ -24,7 +24,16 @@
             <td>{{ item.mileage }}</td>
             <td>{{ item.fuel_percentage }}%</td>
             <td>{{ item.notes }} {% file_link item.photo %}</td>
-            <td></td>
+            <td>{% if item.rental.status == "CON" %}
+                <a href="{% url 'inspections:edit_inspection' item.pk %}">Corrigir</a>
+                {% if item.type == "DEVOLUCAO" %}
+                    <form method="post" action="{% url 'inspections:delete_inspection' item.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">Excluir</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+            </td>
         </tr>
         {% empty %}
         <tr><td colspan="7">Nenhuma vistoria cadastrada.</td></tr>
