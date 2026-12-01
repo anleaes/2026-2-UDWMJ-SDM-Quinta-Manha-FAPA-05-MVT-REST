@@ -5,5 +5,65 @@
 {% endblock title %}
 
 {% block body %}
+<div class="section">
+    <h1>Aluguel de Carros</h1>
 
+    <a
+        href="{% url 'employees:list_employees' %}"
+        class="button"
+    >
+        Funcionários
+    </a>
+
+    <a
+        href="{% url 'brands:list_brands' %}"
+        class="button"
+    >
+        Marcas
+    </a>
+
+    <a
+        href="{% url 'categories:list_categories' %}"
+        class="button"
+    >
+        Categorias
+    </a>
+
+     <a
+        href="{% url 'clients:list_clients' %}"
+        class="button"
+    >
+        Clientes
+    </a>
+
+     <a class="button" href="{% url 'protections:list_protections' %}">
+        Proteções
+    </a>
+
+    <a
+        href="{% url 'vehicleModel:list_vehicle_models' %}"
+        class="button"
+    >
+        Modelos de veículos
+    </a>
+
+    <a
+        href="{% url 'vehicles:list_vehicles' %}"
+        class="button"
+    >
+        Veículos
+    </a>
+
+    <a href="{% url 'maintenance:list_maintenance' %}" class="button">Manutenções</a>
+
+    <a class="button"  href="{% url 'cnhs:list_cnhs' %}" >
+        CNHs
+    </a>
+
+    <a class="button" href="{% url 'reservations:list_reservations' %}">
+        Reservas
+    </a>
+
+    <a href="{% url 'inspections:list_inspections' %}" class="button">Locações</a>
+</div>
 {% endblock body %}

@@ -28,8 +28,28 @@ urlpatterns = [
     path("funcionarios/", include("employees.urls", namespace = "employees")),
     path("api/funcionarios/", include("employees.api.urls", namespace = "api_employees")),
 
+    path("locacoes/", include("inspections.urls", namespace = "inspections")),
+
     path("contas/", include("accounts.urls", namespace = "accounts")),
     path("api/token-autenticacao/", obtain_auth_token),
+
+    path("marcas/", include("brands.urls", namespace = "brands")),
+
+    path("categorias/", include("categories.urls", namespace="categories")),
+
+    path("clientes/", include("clients.urls", namespace="clients")),
+
+    path("protecoes/", include("protections.urls", namespace="protections")),
+
+    path("modelos/", include("vehicleModel.urls", namespace="vehicleModel")),
+
+    path("veiculos/", include("vehicles.urls", namespace="vehicles")),
+
+    path("cnhs/", include("cnhs.urls", namespace="cnhs")),
+
+    path("reservas/", include("reservations.urls", namespace="reservations")),
+
+    path("manutencoes/", include("maintenance.urls", namespace = "maintenance")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

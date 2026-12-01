@@ -1,13 +1,25 @@
 :root {
-    --main-bg: #030712;
-    --main-fg: white;
-    --hard-bg: #10141e;
-    --light-bg: #364153;
-    --border: 1px solid #494b53;
-    --border-bg: 1px solid #1d202a;
+    color-scheme: dark light;
+    --main-bg: light-dark(#ffffff, #030712);
+    --main-fg: light-dark(#030712, #ffffff);
+    --hard-bg: light-dark(#ffffff, #10141e);
+    --light-bg: light-dark(black, #364153);
+    --medium-bg: light-dark(#f2f2f2, #1d202a);
+
+    --border: 1px solid light-dark(#d9dadc, #494b53);
+    --border-bg: 1px solid var(--medium-bg);
     --border-radius: .5rem;
-    --highlight: #4a5565;
+
+    --highlight: light-dark(#1f2937, #4a5565);
     --accent: #00bcff;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
 }
 
 @font-face {
@@ -23,6 +35,10 @@ body {
     background-color: var(--main-bg);
     color: var(--main-fg);
     margin: 0;
+    display: grid;
+    /* NOTE: Header section footer */
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
 }
 
 h1 {
@@ -36,35 +52,50 @@ form {
     flex-direction: column;
     width: 100%;
     max-width: 26rem;
-    gap: .50rem;
-}
+    gap: .5rem;
 
-form input {
-    color: var(--main-fg);
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+        color: var(--main-fg);
+        font: inherit;
+        font-size: .875rem;
 
-    background-color: var(--hard-bg);
-    border-radius: var(--border-radius);
-    border: var(--border);
-    padding-inline: .75rem;
-    line-height: calc(1.25 / .875);
-    height: 2.5rem;
-}
+        background-color: var(--hard-bg);
+        border-radius: var(--border-radius);
+        border: var(--border);
+        padding-inline: .75rem;
+        line-height: calc(1.25 / .875);
+        height: 2.5rem;
 
-form input:focus {
-    outline-color: var(--main-fg);
-    outline-offset: -1px;
-    outline-style: solid;
-    outline-width: 1px;
-}
+        &:focus {
+            outline: 1px solid var(--main-fg);
+            outline-offset: -1px;
+        }
+    }
 
-form label {
-    line-height: 1.50rem;
-    font-size: .875rem;
-    font-weight: 600;
-}
+    textarea {
+        height: 10rem;
+    }
 
-form label:not(:first-of-type) {
-    margin-top: 1.50rem;
+    label {
+        line-height: 1.5rem;
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    label:not(:first-of-type) {
+        margin-top: 1.5rem;
+    }
+
+    input[type="file"] {
+        color: var(--main-fg): ;
+        font: inherit;
+        font-size: .875rem;
+    }
 }
 
 .text-link {
@@ -72,18 +103,21 @@ form label:not(:first-of-type) {
     font-weight: 600;
 }
 
+input[type="file"]::file-selector-button,
 .button {
     background-color: var(--light-bg);
     border-radius: 20px;
     border: var(--border);
-    color: var(--main-fg);
+    /* NOTE: Ignores colour scheme */
+    color: white;
     font-size: .875rem;
     font-weight: 600;
     text-decoration: none;
-    padding-block: .50rem;
+    padding-block: .5rem;
     padding-inline: 1rem;
 }
 
+input[type="file"]::file-selector-button:hover,
 .button:hover {
     background-color: var(--highlight);
 }
@@ -100,6 +134,9 @@ table {
 
 th {
     font-weight: 600;
+    padding-inline: .5rem;
+    padding-block: .625rem;
+    line-height: 1.75rem;
 }
 
 thead tr {
@@ -110,9 +147,10 @@ tr {
     border-bottom: 1px solid var(--light-bg);
 }
 
-td, th {
-    padding-right: 15px;
-    padding-block: 15px;
+td {
+    padding-inline: .5rem;
+    padding-block: 1rem;
+    line-height: 1.5rem;
 }
 
 a {
@@ -194,6 +232,38 @@ header .right svg {
     outline: none;
 }
 
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.theme-changer {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: .1875rem;
+    border-radius: 20px;
+    gap: .125rem;
+    margin-bottom: 1.25rem;
+
+    span {
+        /* NOTE: Different transparency based on colour scheme */
+        color: light-dark(
+            color-mix(in srgb, var(--main-fg) 20%, transparent),
+            color-mix(in srgb, var(--main-fg) 45%, transparent)
+        );
+    }
+
+    [data-checked] {
+        color: var(--main-fg);
+    }
+
+    svg {
+        height: 1.75rem;
+        width: 1.75rem;
+    }
+}
+
 
 .text-center {
     text-align: center;
@@ -201,4 +271,8 @@ header .right svg {
 
 .mt-6 {
     margin-top: 1.5rem;
+}
+
+.self-center {
+    align-self: center;
 }

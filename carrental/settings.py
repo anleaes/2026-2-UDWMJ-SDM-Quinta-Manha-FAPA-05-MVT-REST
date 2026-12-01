@@ -52,6 +52,16 @@ INSTALLED_APPS = [
     "core.apps.CoreConfig",
     "employees.apps.EmployeesConfig",
     "accounts.apps.AccountsConfig",
+    "brands.apps.BrandsConfig",
+    "categories.apps.CategoriesConfig",
+    "clients.apps.ClientsConfig",
+    "protections.apps.ProtectionsConfig",
+    "vehicleModel.apps.VehicleModelsConfig",
+    "vehicles.apps.VehiclesConfig",
+    "maintenance.apps.MaintenanceConfig",
+    "cnhs.apps.CnhsConfig",
+    "reservations.apps.ReservationsConfig",
+    "inspections.apps.InspectionsConfig",
 ]
 
 MIDDLEWARE = [
@@ -146,6 +156,8 @@ STATICFILES_DIRS = [
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+
+LOGIN_URL = "/contas/login/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
