@@ -14,7 +14,7 @@ class Rental(models.Model):
 
     fees_justification = models.TextField("Justificativas das Taxas", max_length=200)
 
-    final_coast = models.FloatField("Valor Final", null=True, blank=True, deefault=0.0)
+    final_coast = models.FloatField("Valor Final", null=True, blank=True, default=0.0)
 
     status = models.CharField("Status", max_length=3, choices=[
         ("CON", "Confirmada"),
