@@ -11,6 +11,8 @@ from inspections.models             import Inspection
 from reservations.models            import Reservation
 from vehicles.models                import Vehicle
 from django.contrib                 import messages
+from django.db.models.deletion      import ProtectedError
+from django.views.decorators.http   import require_POST
 
 # Create your views here.
 @login_required
@@ -100,7 +102,17 @@ def edit_rental(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, template_name, context)
 
 @login_required
+@require_POST
+@transaction.atomic
 def delete_rental(request: HttpRequest, id: int) -> HttpResponse:
-    rental = Rental.objects.get(id = id)
-    rental.delete()
+    rental = get_object_or_404(Rental.objects.select_for_update(), id=id)
+
+    if rental.status != Rental.Status.OPEN:
+        messages.error(request, "A locação já foi encerrada.")
+    else:
+        try:
+            rental.delete()
+        except ProtectedError:
+            messages.error(request, "Esta locação tem registros vinculados e não pode ser excluída.")
+
     return redirect("rentals:list_rentals")
