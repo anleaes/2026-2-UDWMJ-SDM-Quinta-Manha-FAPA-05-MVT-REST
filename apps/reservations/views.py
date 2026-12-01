@@ -52,14 +52,14 @@ def check_schedule(reservation):
         Rental = apps.get_model("rentals", "Rental")
         open_rentals = Rental.objects.filter(
             reservation__vehicle_id=vehicle_id,
-            actual_return__isnull=True,
+            return_date__isnull=True,
         )
 
         if open_rentals.filter(reservation__expected_return__lt=timezone.now()).exists():
             raise ValidationError("O veículo selecionado possui uma locação em atraso e ainda não foi devolvido ao estoque.")
 
         if open_rentals.filter(
-            actual_pickup__lt=end,
+            pickup_date__lt=end,
             reservation__expected_return__gt=start,
         ).exists():
             raise ValidationError("O veículo selecionado já está locado nesse período.")

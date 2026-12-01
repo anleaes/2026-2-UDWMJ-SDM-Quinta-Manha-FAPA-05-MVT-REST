@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load links %}
+
+{% block title %}Locações - {{ block.super }}{% endblock %}
+
+{% block body %}
+<div class="section">
+    <h1>Locações</h1>
+    {% for message in messages %}<p role="alert">{{ message }}</p>{% endfor %}
+
+    <a class="button" href="{% url 'rentals:add_rental' %}">Nova locação</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Retirada</th><th>Devolução</th>
+                <th>Combustível</th><th>Avarias</th><th>Justificativas</th>
+                <th>Valor</th><th>Status</th><th>Contrato</th>
+                <th>Aberta por</th><th>Encerrada por</th><th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rental in rentals %}
+            <tr>
+                <td>{{ rental.id }}</td>
+                <td>{{ rental.pickup_date|date:"SHORT_DATE_FORMAT" }}</td>
+                <td>{{ rental.return_date|date:"SHORT_DATE_FORMAT" }}</td>
+                <td>{{ rental.gas_fee }}</td>
+                <td>{{ rental.damage_fee }}</td>
+                <td>{{ rental.fees_justification }}</td>
+                <td>{{ rental.final_cost|default_if_none:"—" }}</td>
+                <td>{{ rental.get_status_display }}</td>
+                <td>{% file_link rental.contract %}</td>
+                <td>{{ rental.opened_by }}</td>
+                <td>{{ rental.closed_by|default_if_none:"—" }}</td>
+                <td>
+                    {% if rental.status == "CON" %}
+                        <a href="{% url 'rentals:close_rental' rental.pk %}">Encerrar</a>
+                        <a href="{% url 'rentals:edit_rental' rental.pk %}">Editar</a>
+                        <form method="post" action="{% url 'rentals:delete_rental' rental.pk %}">
+                            {% csrf_token %}
+                            <button type="submit">Excluir</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="12">Nenhuma locação cadastrada.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,23 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}
-Locação - {{ block.super }}
-{% endblock title %}
+{% block title %}Vistoria - {{ block.super }}{% endblock %}
 
 {% block body %}
-
 <div class="section">
-    <h1>Locação</h1>
-    <form action="" method="POST" enctype="multipart/form-data">
+    <h1>{% if form.instance.pk %}Corrigir vistoria{% else %}Vistoria de devolução{% endif %}</h1>
+
+    <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
-
-        {% for f in form %}
-            {{ f.label_tag }}
-            {{ f }}
-        {% endfor %}
-
+        {{ form.as_p }}
         <button type="submit" class="button">Salvar</button>
+        <a href="{% url 'inspections:list_inspections' %}">Voltar</a>
     </form>
 </div>
-
-{% endblock body %}
+{% endblock %}
