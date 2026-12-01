@@ -45,6 +45,8 @@ INSTALLED_APPS = [
 
     # NOTE: REST
     "rest_framework",
+    "rest_framework.authtoken",
+    "corsheaders",
 
     # NOTE: Local
     "core.apps.CoreConfig",
@@ -63,6 +65,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # NOTE: Has to be loaded before everything
+    "corsheaders.middleware.CorsMiddleware",
+
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -158,3 +163,10 @@ LOGIN_URL = "/contas/login/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+CORS_ALLOW_ALL_ORIGINS = True
+
+REST_FRAMEWORK = {
+    "DATE_INPUT_FORMATS" : [ "%d/%m/%Y" ],
+    "DATE_FORMAT"        : "%d/%m/%Y",
+}
