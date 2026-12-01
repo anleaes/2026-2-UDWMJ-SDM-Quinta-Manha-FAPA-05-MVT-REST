@@ -1,11 +1,12 @@
 from django.shortcuts               import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.http                    import HttpRequest, HttpResponse
-from .forms                         import InspectionForm
+from .forms                         import InspectionForm, ReturnForm, CorrectionForm
 from .models                        import Inspection
 from django.db                      import transaction
 from employees.models               import Employee
 from rentals.models                 import Rental
+from django.contrib                 import messages
 
 # Create your views here.
 
@@ -53,14 +54,27 @@ def list_inspections(request: HttpRequest) -> HttpResponse:
     return render(request, template_name, context)
 
 @login_required
+@transaction.atomic
 def edit_inspection(request: HttpRequest, id: int) -> HttpResponse:
-    inspection = get_object_or_404(Inspection, id = id)
+    rows = Inspection.objects.select_related("rental")
     if request.method == "POST":
-        form = InspectionForm(request.POST, request.FILES, instance = inspection)
+        rows = rows.select_for_update()
+    inspection = get_object_or_404(rows, id=id)
+
+    if inspection.rental.status != Rental.Status.OPEN:
+        messages.error(request, "A locação já foi encerrada.")
+        return redirect("inspections:list_inspections")
+    if request.method == "POST":
+        form = CorrectionForm(request.POST, request.FILES, instance=inspection)
         if form.is_valid():
             form.save()
             return redirect("inspections:list_inspections")
+    else:
+        form = CorrectionForm(instance=inspection)
 
+    template_name = "inspections/add_inspection.html"
+    context = {"form": form}
+    return render(request, template_name, context)
     template_name = "inspections/add_inspection.html"
     form          = InspectionForm(instance = inspection)
     context       = {
