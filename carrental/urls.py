@@ -14,10 +14,12 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib          import admin
-from django.urls             import path, include
-from django.conf.urls.static import static
-from django.conf             import settings
+
+from django.contrib                 import admin
+from django.urls                    import path, include
+from django.conf.urls.static        import static
+from django.conf                    import settings
+from rest_framework.authtoken.views import obtain_auth_token
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -26,11 +28,15 @@ urlpatterns = [
     path("funcionarios/", include("employees.urls", namespace = "employees")),
     path("api/funcionarios/", include("employees.api.urls", namespace = "api_employees")),
 
-    path("locacoes/", include("rentals.urls", namespace = "rentals")),
-
     path("vistorias/", include("inspections.urls", namespace="inspections")),
 
+    path("manutencoes/", include("maintenance.urls", namespace = "maintenance")),
+    path("api/manutencoes/", include("maintenance.api.urls", namespace = "api_maintenance")),
+
+    path("locacoes/", include("inspections.urls", namespace = "inspections")),
+
     path("contas/", include("accounts.urls", namespace = "accounts")),
+    path("api/token-autenticacao/", obtain_auth_token),
 
     path("marcas/", include("brands.urls", namespace = "brands")),
 
@@ -47,8 +53,6 @@ urlpatterns = [
     path("cnhs/", include("cnhs.urls", namespace="cnhs")),
 
     path("reservas/", include("reservations.urls", namespace="reservations")),
-
-    path("manutencoes/", include("maintenance.urls", namespace = "maintenance")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
