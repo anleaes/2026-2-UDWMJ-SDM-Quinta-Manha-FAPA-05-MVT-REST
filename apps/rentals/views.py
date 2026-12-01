@@ -1,7 +1,7 @@
 from django.shortcuts               import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.http                    import HttpRequest, HttpResponse
-from .forms                         import RentalForm, ContractForm
+from .forms                         import RentalForm, ContractForm, ClosingForm
 from .models                        import Rental
 from django.db                      import transaction
 from django.utils                   import timezone
@@ -13,6 +13,9 @@ from vehicles.models                import Vehicle
 from django.contrib                 import messages
 from django.db.models.deletion      import ProtectedError
 from django.views.decorators.http   import require_POST
+from decimal                        import Decimal
+from django.apps                    import apps
+from django.core.exceptions         import FieldError, ValidationError
 
 # Create your views here.
 @login_required
@@ -116,3 +119,61 @@ def delete_rental(request: HttpRequest, id: int) -> HttpResponse:
             messages.error(request, "Esta locação tem registros vinculados e não pode ser excluída.")
 
     return redirect("rentals:list_rentals")
+
+@login_required
+@transaction.atomic
+def close_rental(request: HttpRequest, id: int) -> HttpResponse:
+    rows = Rental.objects.select_for_update() if request.method == "POST" else Rental.objects
+    rental = get_object_or_404(rows, id=id)
+    data = request.POST if request.method == "POST" else None
+    form = ClosingForm(data, instance=rental)
+
+    form.fields["closed_by"].required = True
+    form.fields["closed_by"].queryset = Employee.objects.filter(
+        isactive=True
+    ).exclude(pk=rental.opened_by_id)
+
+    if request.method == "POST" and form.is_valid():
+        returned = rental.inspections.filter(type=Inspection.Type.RETURN).first()
+
+        try:
+            if rental.status != Rental.Status.OPEN:
+                raise ValidationError("A locação já foi encerrada.")
+            if timezone.now() < rental.reservation.expected_return:
+                raise ValidationError("Aguarde a data e a hora previstas para devolução.")
+            if returned is None:
+                raise ValidationError("Registre a vistoria de devolução.")
+            if (rental.gas_fee or rental.damage_fee) and not rental.fees_justification.strip():
+                raise ValidationError("Justifique as taxas cobradas.")
+
+            total = rental.reservation.estimated_total + rental.gas_fee + rental.damage_fee
+            Payment = apps.get_model("payments", "Payment")
+            amounts = list(Payment.objects.select_for_update().filter(
+                rental=rental, status=Payment.Status.CONFIRMED
+            ).values_list("cost", flat=True))
+
+            if None in amounts:
+                raise ValidationError("Existe um pagamento confirmado sem valor.")
+            paid = sum(Decimal(str(amount)).quantize(Decimal("0.01")) for amount in amounts)
+            if paid != total:
+                raise ValidationError("O saldo precisa ser zero para encerrar.")
+
+            car = Vehicle.objects.select_for_update().get(pk=rental.reservation.vehicle_id)
+            if returned.mileage < car.current_km:
+                raise ValidationError("Confira a quilometragem da devolução.")
+        except (LookupError, FieldError, AttributeError):
+            form.add_error(None, "O fechamento aguarda a integração de Pagamentos com Locação.")
+        except ValidationError as error:
+            form.add_error(None, error.messages)
+        else:
+            rental.return_date = returned.performed_at
+            rental.final_cost = total
+            rental.status = Rental.Status.CLOSED
+            rental.save()
+            car.current_km = returned.mileage
+            car.save(update_fields=["current_km"])
+            return redirect("rentals:list_rentals")
+
+    return render(request, "rentals/add_rental.html", {
+        "form": form, "title": "Encerrar locação",
+    })
