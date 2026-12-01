@@ -37,7 +37,7 @@ class Inspection(models.Model):
         default=timezone.now
     )
 
-    mileafe = models.PositiveIntegerField("Quilometragem")
+    mileage = models.PositiveIntegerField("Quilometragem")
     fuel_percentage = models.PositiveIntegerField(
         "Combustível (%)",
         validators=[MaxValueValidator(100)]
