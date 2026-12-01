@@ -17,9 +17,9 @@ class Rental(models.Model):
     final_coast = models.FloatField("Valor Final", null=True, blank=True, deefault=0.0)
 
     status = models.CharField("Status", max_length=3, choices=[
-        "CON", "Confirmada",
-        "CAN", "Cancelada",
-        "ATE", "Atendida" 
+        ("CON", "Confirmada"),
+        ("CAN", "Cancelada"),
+        ("ATE", "Atendida") 
         ])
 
     contract = models.FileField("Contrato", upload_to="contracts/", null=True, blank=True)
