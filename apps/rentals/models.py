@@ -61,9 +61,8 @@ class Rental(models.Model):
     reservation = models.OneToOneField(
         Reservation,
         verbose_name="Reserva",
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True,
+        on_delete=models.PROTECT,
+        related_name="rental",
     )
 
     class Meta:
