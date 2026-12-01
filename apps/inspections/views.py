@@ -7,6 +7,7 @@ from django.db                      import transaction
 from employees.models               import Employee
 from rentals.models                 import Rental
 from django.contrib                 import messages
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 
@@ -83,7 +84,15 @@ def edit_inspection(request: HttpRequest, id: int) -> HttpResponse:
     return render(request, template_name, context)
 
 @login_required
+@require_POST
+@transaction.atomic
 def delete_inspection(request: HttpRequest, id: int) -> HttpResponse:
-    inspection = Inspection.objects.get(id = id)
-    inspection.delete()
-    return redirect("inspection:list_inspections")
+    rows = Inspection.objects.select_related("rental").select_for_update()
+    inspection = get_object_or_404(rows, id=id)
+
+    if inspection.type == Inspection.Type.RETURN and inspection.rental.status == Rental.Status.OPEN:
+        inspection.delete()
+    else:
+        messages.error(request, "Só é possível excluir a devolução de uma locação aberta.")
+
+    return redirect("inspections:list_inspections")
