@@ -1,7 +1,7 @@
 from core.forms import BaseForm
 from .models import Rental
 
-class rentalForm(BaseForm):
+class RentalForm(BaseForm):
 
     class Meta:
         model   = Rental
