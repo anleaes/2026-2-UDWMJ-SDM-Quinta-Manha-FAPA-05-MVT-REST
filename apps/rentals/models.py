@@ -8,13 +8,13 @@ class Rental(models.Model):
     pickup_date = models.DateField("Retirada")
     return_date = models.DateField("Devolução", null=True, blank=True)
 
-    gas_fee = models.DecimalField("Taxa de Combustível", null=True, blank=True, default=0.0)
+    gas_fee = models.FloatField("Taxa de Combustível", null=True, blank=True, default=0.0)
 
-    damage_fee = models.DecimalField("Taxa de Avarias", null=True, blank=True, default=0.0)
+    damage_fee = models.FloatField("Taxa de Avarias", null=True, blank=True, default=0.0)
 
     fees_justification = models.TextField("Justificativas das Taxas", max_length=200)
 
-    final_coast = models.DecimalField("Valor Final", null=True, blank=True, deefault=0.0)
+    final_coast = models.FloatField("Valor Final", null=True, blank=True, deefault=0.0)
 
     status = models.CharField("Status", max_length=3, choices=[
         "CON", "Confirmada",
