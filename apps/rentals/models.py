@@ -2,6 +2,7 @@ from django.db import models
 from employees.models import Employee
 from reservations.models import Reservation
 from django.utils import timezone
+from django.core.validators import MinValueValidator
 
 # Create your models here.
 
@@ -13,13 +14,21 @@ class Rental(models.Model):
         "Devolução", null=True, blank=True, editable=False
     )
 
-    gas_fee = models.FloatField("Taxa de Combustível", null=True, blank=True, default=0.0)
-
-    damage_fee = models.FloatField("Taxa de Avarias", null=True, blank=True, default=0.0)
-
-    fees_justification = models.TextField("Justificativas das Taxas", max_length=200)
-
-    final_cost = models.FloatField("Valor Final", null=True, blank=True, default=0.0)
+    gas_fee = models.DecimalField(
+        "Taxa de combustível", max_digits=10, decimal_places=2,
+        default=0, validators=[MinValueValidator(0)],
+    )
+    damage_fee = models.DecimalField(
+        "Taxa de avarias", max_digits=10, decimal_places=2,
+        default=0, validators=[MinValueValidator(0)],
+    )
+    fees_justification = models.TextField(
+        "Justificativa das taxas", max_length=200, blank=True
+    )
+    final_cost = models.DecimalField(
+        "Valor final", max_digits=12, decimal_places=2,
+        null=True, blank=True, editable=False,
+    )
     
 
     status = models.CharField("Status", max_length=3, choices=[
