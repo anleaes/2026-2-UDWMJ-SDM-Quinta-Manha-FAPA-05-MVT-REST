@@ -1,12 +1,17 @@
 from django.db import models
 from employees.models import Employee
 from reservations.models import Reservation
+from django.utils import timezone
 
 # Create your models here.
 
 class Rental(models.Model):
-    pickup_date = models.DateField("Retirada")
-    return_date = models.DateField("Devolução", null=True, blank=True)
+    pickup_date = models.DateTimeField(
+        "Retirada", default=timezone.now, editable=False
+    )
+    return_date = models.DateTimeField(
+        "Devolução", null=True, blank=True, editable=False
+    )
 
     gas_fee = models.FloatField("Taxa de Combustível", null=True, blank=True, default=0.0)
 
