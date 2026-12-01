@@ -34,11 +34,14 @@
                 <td>{{ rental.opened_by }}</td>
                 <td>{{ rental.closed_by|default_if_none:"—" }}</td>
                 <td>
-                    <a href="{% url 'rentals:edit_rental' rental.pk %}">Editar</a>
-                    <form method="post" action="{% url 'rentals:delete_rental' rental.pk %}">
-                        {% csrf_token %}
-                        <button type="submit">Excluir</button>
-                    </form>
+                    {% if rental.status == "CON" %}
+                        <a href="{% url 'rentals:close_rental' rental.pk %}">Encerrar</a>
+                        <a href="{% url 'rentals:edit_rental' rental.pk %}">Editar</a>
+                        <form method="post" action="{% url 'rentals:delete_rental' rental.pk %}">
+                            {% csrf_token %}
+                            <button type="submit">Excluir</button>
+                        </form>
+                    {% endif %}
                 </td>
             </tr>
             {% empty %}
