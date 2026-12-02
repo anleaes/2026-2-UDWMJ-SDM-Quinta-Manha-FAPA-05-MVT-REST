@@ -6,3 +6,7 @@ app_name = 'api_cnhs'
 
 router = routers.DefaultRouter()
 router.register("", views.CnhViewSet, basename='cnhs')
+
+urlpatterns = [
+    path('', include(router.urls))
+]
