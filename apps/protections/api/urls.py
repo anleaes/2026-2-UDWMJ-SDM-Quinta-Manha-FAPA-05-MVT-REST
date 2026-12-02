@@ -6,3 +6,7 @@ app_name = "api_protections"
 
 router = routers.SimpleRouter()
 router.register("", views.ProtectionViewSet, basename = "protecoes")
+
+urlpatterns = [
+    path("", include(router.urls)),
+]
