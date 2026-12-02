@@ -39,6 +39,7 @@ urlpatterns = [
     path("api/token-autenticacao/", obtain_auth_token),
 
     path("marcas/", include("brands.urls", namespace = "brands")),
+    path("api/marcas/", include("brands.api.urls", namespace = "api_brands")),
 
     path("categorias/", include("categories.urls", namespace="categories")),
 
