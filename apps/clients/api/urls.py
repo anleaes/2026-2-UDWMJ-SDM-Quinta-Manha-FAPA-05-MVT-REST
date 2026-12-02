@@ -6,3 +6,7 @@ app_name = "api_clients"
 
 router = routers.SimpleRouter()
 router.register("", views.ClientViewSet, basename = "clientes")
+
+urlpatterns = [
+    path("", include(router.urls)),
+]
