@@ -62,6 +62,8 @@ urlpatterns = [
 
     path("reservas/", include("reservations.urls", namespace="reservations")),
     path("api/reservas/", include("reservations.api.urls", namespace = "api_reservations")),
+
+    path("pagamentos/", include("payments.urls", namespace = "payments")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
