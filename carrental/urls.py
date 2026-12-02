@@ -59,6 +59,7 @@ urlpatterns = [
     path("api/cnhs/", include("cnhs.api.urls", namespace="api_cnhs")),
 
     path("reservas/", include("reservations.urls", namespace="reservations")),
+    path("api/reservas/", include("reservations.api.urls", namespace = "api_reservations")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
