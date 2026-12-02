@@ -18,7 +18,7 @@ def add_payment(request: HttpRequest) -> HttpResponse:
 
 @login_required
 def list_payments(request: HttpRequest) -> HttpResponse:
-    return form.list(request, related_fields = ["employee", "inspection"])
+    return form.list(request, related_fields = ["employee", "rental"])
 
 @login_required
 def edit_payment(request: HttpRequest, id: int) -> HttpResponse:

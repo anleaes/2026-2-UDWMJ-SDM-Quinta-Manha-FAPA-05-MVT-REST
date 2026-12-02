@@ -62,7 +62,7 @@ INSTALLED_APPS = [
     "cnhs.apps.CnhsConfig",
     "reservations.apps.ReservationsConfig",
     "rentals.apps.RentalsConfig",
-    "inspections.apps.InspectionsConfig"
+    "inspections.apps.InspectionsConfig",
     "payments.apps.PaymentsConfig",
 ]
 
