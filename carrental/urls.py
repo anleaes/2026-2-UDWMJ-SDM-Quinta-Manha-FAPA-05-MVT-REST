@@ -47,6 +47,7 @@ urlpatterns = [
     path("protecoes/", include("protections.urls", namespace="protections")),
 
     path("modelos/", include("vehicleModel.urls", namespace="vehicleModel")),
+    path("api/modelos/", include("vehicleModel.api.urls", namespace="api_vehicleModel")),
 
     path("veiculos/", include("vehicles.urls", namespace="vehicles")),
     path("api/veiculos/", include("vehicles.api.urls", namespace="api_vehicles")),
