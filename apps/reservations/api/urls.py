@@ -6,3 +6,7 @@ app_name = "api_reservations"
 
 router = routers.SimpleRouter()
 router.register("", views.ReservationViewSet, basename = "reservas")
+
+urlpatterns = [
+    path("", include(router.urls)),
+]
