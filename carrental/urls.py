@@ -56,6 +56,7 @@ urlpatterns = [
     path("api/veiculos/", include("vehicles.api.urls", namespace="api_vehicles")),
 
     path("cnhs/", include("cnhs.urls", namespace="cnhs")),
+    path("api/cnhs/", include("cnhs.api.urls", namespace="api_cnhs")),
 
     path("reservas/", include("reservations.urls", namespace="reservations")),
 ]
