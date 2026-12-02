@@ -29,6 +29,7 @@ urlpatterns = [
     path("api/funcionarios/", include("employees.api.urls", namespace = "api_employees")),
 
     path("locacoes/", include("rentals.urls", namespace = "rentals")),
+    path("api/locacoes/", include("rentals.api.urls", namespace = "api_rentals")),
 
     path("manutencoes/", include("maintenance.urls", namespace = "maintenance")),
     path("api/manutencoes/", include("maintenance.api.urls", namespace = "api_maintenance")),
