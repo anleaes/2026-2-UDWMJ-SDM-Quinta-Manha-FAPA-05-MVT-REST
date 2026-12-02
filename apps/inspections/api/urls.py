@@ -6,7 +6,7 @@ from rest_framework import routers
 app_name = "api_inspections"
 
 router = routers.SimpleRouter()
-router.register("", views.InspectionViewSet, basename = "locacoes")
+router.register("", views.InspectionViewSet, basename = "vistorias")
 
 urlpatterns = [
     path("", include(router.urls)),
