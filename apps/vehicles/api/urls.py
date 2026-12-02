@@ -6,3 +6,7 @@ app_name = 'api_vehicles'
 
 router = routers.DefaultRouter()
 router.register("", views.VehicleViewSet, basename='vehicles')
+
+urlpatterns = [
+    path('', include(router.urls))
+]
