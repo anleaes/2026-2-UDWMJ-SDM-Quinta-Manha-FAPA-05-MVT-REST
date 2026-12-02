@@ -35,7 +35,7 @@ urlpatterns = [
     path("api/manutencoes/", include("maintenance.api.urls", namespace = "api_maintenance")),
 
     path("vistorias/", include("inspections.urls", namespace="inspections")),
-    path("api/vistorias/", include("inspections.urls", namespace="api_inspections")),
+    path("api/vistorias/", include("inspections.api.urls", namespace="api_inspections")),
 
     path("contas/", include("accounts.urls", namespace = "accounts")),
     path("api/token-autenticacao/", obtain_auth_token),
