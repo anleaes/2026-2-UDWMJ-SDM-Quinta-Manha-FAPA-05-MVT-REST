@@ -171,4 +171,5 @@ CORS_ALLOW_ALL_ORIGINS = True
 REST_FRAMEWORK = {
     "DATE_INPUT_FORMATS" : [ "%d/%m/%Y" ],
     "DATE_FORMAT"        : "%d/%m/%Y",
+    "EXCEPTION_HANDLER"  : "core.exceptions.custom_exception_handler",
 }
