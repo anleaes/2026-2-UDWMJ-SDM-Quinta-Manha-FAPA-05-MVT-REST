@@ -6,3 +6,7 @@ app_name = "api_rentals"
 
 router = routers.SimpleRouter()
 router.register("", views.RentalViewSet, basename = "locacoes")
+
+urlpatterns = [
+    path("", include(router.urls)),
+]
