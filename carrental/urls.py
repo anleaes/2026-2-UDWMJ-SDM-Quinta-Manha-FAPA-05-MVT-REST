@@ -45,6 +45,7 @@ urlpatterns = [
     path("api/categorias/", include("categories.api.urls", namespace="api_categories")),
 
     path("clientes/", include("clients.urls", namespace="clients")),
+    path("api/clientes/", include("clients.api.urls", namespace = "api_clients")),
 
     path("protecoes/", include("protections.urls", namespace="protections")),
 
