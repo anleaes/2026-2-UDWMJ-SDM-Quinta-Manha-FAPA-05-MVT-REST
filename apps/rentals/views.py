@@ -149,7 +149,7 @@ def close_rental(request: HttpRequest, id: int) -> HttpResponse:
             total = rental.reservation.estimated_total + rental.gas_fee + rental.damage_fee
             Payment = apps.get_model("payments", "Payment")
             amounts = list(Payment.objects.select_for_update().filter(
-                rental=rental, status=Payment.Status.CONFIRMED
+                rental=rental, status=("CON")
             ).values_list("cost", flat=True))
 
             if None in amounts:
@@ -161,8 +161,8 @@ def close_rental(request: HttpRequest, id: int) -> HttpResponse:
             car = Vehicle.objects.select_for_update().get(pk=rental.reservation.vehicle_id)
             if returned.mileage < car.current_km:
                 raise ValidationError("Confira a quilometragem da devolução.")
-        except (LookupError, FieldError, AttributeError):
-            form.add_error(None, "O fechamento aguarda a integração de Pagamentos com Locação.")
+        # except (LookupError, FieldError, AttributeError):
+        #     form.add_error(None, "O fechamento aguarda a integração de Pagamentos com Locação.")
         except ValidationError as error:
             form.add_error(None, error.messages)
         else:
