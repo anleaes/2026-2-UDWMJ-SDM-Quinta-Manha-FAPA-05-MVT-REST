@@ -139,8 +139,6 @@ def close_rental(request: HttpRequest, id: int) -> HttpResponse:
         try:
             if rental.status != Rental.Status.OPEN:
                 raise ValidationError("A locação já foi encerrada.")
-            if timezone.now() < rental.reservation.expected_return:
-                raise ValidationError("Aguarde a data e a hora previstas para devolução.")
             if returned is None:
                 raise ValidationError("Registre a vistoria de devolução.")
             if (rental.gas_fee or rental.damage_fee) and not rental.fees_justification.strip():
