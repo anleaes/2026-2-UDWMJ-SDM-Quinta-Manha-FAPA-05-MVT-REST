@@ -1,6 +1,9 @@
-from rest_framework      import viewsets
-from reservations.models import Reservation
-from .serializers        import ReservationSerializer
+from django.core.exceptions        import ValidationError as DjangoValidationError
+from rest_framework                import viewsets
+from rest_framework.exceptions     import ValidationError
+from reservations.models           import Reservation
+from reservations.views            import confirm_reservation
+from .serializers                  import ReservationSerializer
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions    import IsAuthenticated
 
