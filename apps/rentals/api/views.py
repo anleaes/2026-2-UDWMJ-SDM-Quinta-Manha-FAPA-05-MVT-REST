@@ -32,3 +32,29 @@ class RentalViewSet(viewsets.ModelViewSet):
         serializer.save(pickup_date = timezone.now())
         booking.status = Reservation.Status.FULFILLED
         booking.save(update_fields = [ "status" ])
+
+        def perform_update(self, serializer):
+            rental = serializer.instance
+            data   = serializer.validated_data
+
+            if rental.status != Rental.Status.OPEN:
+                raise ValidationError({ "detail": [ "A locação já foi encerrada." ] })
+            if "reservation" in data and data["reservation"].pk != rental.reservation_id:
+                raise ValidationError({ "reservation": [ "A reserva da locação não pode ser alterada." ] })
+            if "gas_fee" in data or "damage_fee" in data:
+                gas    = data.get("gas_fee", rental.gas_fee)
+                damage = data.get("damage_fee", rental.damage_fee)
+                note   = data.get("fees_justification", rental.fees_justification)
+                if (gas or damage) and not note.strip():
+                    raise ValidationError({ "fees_justification": [ "Justifique as taxas cobradas." ] })
+
+            serializer.save()
+
+    @transaction.atomic
+    def perform_destroy(self, instance):
+        if instance.status != Rental.Status.OPEN:
+            raise ValidationError({ "detail": [ "A locação já foi encerrada." ] })
+        booking = instance.reservation
+        instance.delete()
+        booking.status = Reservation.Status.CONFIRMED
+        booking.save(update_fields = [ "status" ])
